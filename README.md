@@ -4,6 +4,10 @@ The Home Assistant application itself is isolated inside the container, while co
 This separation makes backup and recovery operations straightforward, as the complete Home Assistant state can be restored by recovering the persistent data directory from a known backup archive.
 
 # Home Assistant Backup & Restore Validation
+
+                 Docker
+                   │
+                   ▼
              Home Assistant
                    │
                    ▼
