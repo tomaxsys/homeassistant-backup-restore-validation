@@ -1,4 +1,22 @@
 # Home Assistant Backup & Restore Validation
+             Home Assistant
+                   │
+                   ▼
+             Create Backup
+                   │
+                   ▼
+              .tar.gz File
+                   │
+                   ▼
+              Restore Test
+                   │
+              ┌────┴────┐
+              ▼         ▼
+             OK       FAIL
+              │         │
+              ▼         ▼
+           Verified  Rollback
+
 
 Simple and reliable backup, restore and recovery validation process for Home Assistant running in Docker.
 
