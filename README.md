@@ -1,30 +1,30 @@
-# Environment
+# Home Assistant Backup & Restore Validation
 This recovery strategy is designed for Home Assistant running as a Docker container.
 The Home Assistant application itself is isolated inside the container, while configuration, integrations, dashboards, automations and historical data are stored in a persistent host directory mounted into the container.
 This separation makes backup and recovery operations straightforward, as the complete Home Assistant state can be restored by recovering the persistent data directory from a known backup archive.
 
-# Home Assistant Backup & Restore Validation
+ 
 
-                 Docker
-                   │
-                   ▼
-             Home Assistant
-                   │
-                   ▼
-             Create Backup
-                   │
-                   ▼
-              .tar.gz File
-                   │
-                   ▼
-              Restore Test
-                   │
-              ┌────┴────┐
-              ▼         ▼
-             OK       FAIL
-              │         │
-              ▼         ▼
-           Verified  Rollback
+                                    Docker
+                                       │
+                                       ▼
+                                 Home Assistant
+                                       │
+                                       ▼
+                                 Create Backup
+                                       │
+                                       ▼
+                                  .tar.gz File
+                                       │
+                                       ▼
+                                  Restore Test
+                                       │
+                                  ┌────┴────┐
+                                  ▼         ▼
+                                  OK       FAIL
+                                  │         │
+                                  ▼         ▼
+                               Verified  Rollback
 
 
 Home Assistant Backup Restore Validation
