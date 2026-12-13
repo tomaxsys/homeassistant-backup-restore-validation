@@ -1,6 +1,15 @@
 # Home Assistant Backup Restore Validation
-
 A practical backup, recovery and validation strategy for Home Assistant running in Docker.
+
+---
+
+## Purpose
+
+This repository does not provide a solution for recovering data that has already been lost.
+
+Instead, it documents a backup and recovery strategy that must be implemented before an incident occurs.
+
+When backups have been generated and preserved according to this strategy, Home Assistant can be restored to a previously known operational state following the procedures described in this repository.
 
 ---
 
@@ -194,6 +203,8 @@ Backup → Restore Test → Rollback → Original System Restored
 ---
 
 ## Disclaimer
+
+This repository documents a backup, restore and validation strategy intended to be implemented before recovery is needed.
 
 This repository documents a backup and recovery strategy that has been tested in the author's environment.
 
