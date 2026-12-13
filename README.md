@@ -1,14 +1,14 @@
 # Home Assistant Backup Restore Validation
 
-A practical disaster recovery and backup validation guide for Home Assistant running in Docker.
+A practical backup, recovery and validation strategy for Home Assistant running in Docker.
 
 ---
 
-## Why this project exists
+## Why This Project Exists
 
 Home Assistant installations naturally grow over time.
 
-What may begin as a simple home automation platform often evolves into a critical service containing:
+What may start as a simple home automation platform often evolves into a critical service containing:
 
 - Automations
 - Dashboards
@@ -20,7 +20,7 @@ What may begin as a simple home automation platform often evolves into a critica
 
 As the platform grows, the ability to recover a known operational state becomes increasingly important.
 
-This repository documents a practical recovery workflow based on restoring backups of the Home Assistant persistent data directory.
+This repository documents a practical recovery strategy based on restoring backups of the Home Assistant persistent data directory.
 
 ---
 
@@ -28,13 +28,13 @@ This repository documents a practical recovery workflow based on restoring backu
 
 A Home Assistant restore may be required in situations such as:
 
-- Storage device failure
-- Operating system corruption
-- Failed Home Assistant upgrades
-- Configuration errors that are difficult to reverse
-- Migration to new hardware
-- Recovery of a previously known operational state
-- Backup validation and recovery testing
+- Storage device failure.
+- Operating system corruption.
+- Failed Home Assistant upgrades.
+- Configuration changes that are difficult to revert.
+- Migration to new hardware.
+- Recovery of a previously known working state.
+- Validation of backup integrity through restore testing.
 
 The purpose of this repository is to provide a documented and repeatable recovery procedure for all these scenarios.
 
@@ -49,7 +49,7 @@ The application runs inside a container while all operational data is stored in 
 ```text
 ┌─────────────────────┐
 │ Docker Container    │
-│  Home Assistant     │
+│ Home Assistant      │
 └──────────┬──────────┘
            │
            ▼
@@ -73,24 +73,50 @@ This separation allows Home Assistant to be recovered by restoring the persisten
 
 ## Backup Strategy
 
-Home Assistant provides native backup capabilities.
+Home Assistant includes native backup capabilities.
 
 This repository documents an alternative approach that backs up the persistent Docker data directory directly from the host operating system.
 
-The approach integrates naturally with:
+This method integrates naturally with:
 
-- Scheduled cron jobs
-- Host-level backup policies
-- Custom retention schemes
-- Existing disaster recovery procedures
+- Scheduled cron jobs.
+- Host-level backup policies.
+- Custom retention policies.
+- Existing disaster recovery procedures.
 
-Backups are stored as compressed archives:
+Each backup archive represents a recoverable snapshot of Home Assistant at a specific point in time.
+
+---
+
+## Backup Automation
+
+Backups are generated automatically through scheduled cron jobs running on the host system.
+
+ [Script Backup](scripts/backup-homeassistant-auto.sh)
+
+The automated process:
+
+1. Stops the Home Assistant container.
+2. Creates a compressed archive of the persistent data directory.
+3. Restarts the container.
+4. Verifies successful container startup.
+5. Applies the configured retention policy.
+
+Backups are stored using the following format:
 
 ```text
 homeassistant-YYYY-MM-DD_HH-MM.tar.gz
 ```
 
-Each archive represents a recoverable snapshot of the Home Assistant environment at a specific point in time.
+### Retention Policy
+
+The current backup strategy preserves:
+
+- The latest 10 backups.
+- The most recent backup of each month.
+- The most recent backup of each year.
+
+This policy provides short-term recovery points while maintaining long-term historical snapshots with minimal storage requirements.
 
 ---
 
@@ -120,14 +146,14 @@ A successful validation confirms that the selected backup can recover the system
 
 After a restore operation, the recovered environment should be verified by checking:
 
-- Home Assistant accessibility
-- Dashboards
-- Automations
-- MQTT functionality
-- ESPHome integration
-- Device availability
-- Entity updates
-- User access
+- Home Assistant accessibility.
+- Dashboards.
+- Automations.
+- MQTT functionality.
+- ESPHome integration.
+- Device availability.
+- Entity updates.
+- User access.
 
 Validation confirms both the integrity of the backup and the effectiveness of the recovery procedure.
 
