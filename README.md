@@ -78,7 +78,7 @@ The objective is simple:
 A backup is only valid after a successful restore test.
 
 
-Environment
+## Environment
 
 - Home Assistant running in Docker
 - Linux host
@@ -86,7 +86,7 @@ Environment
 - Backup archives stored as compressed tar.gz files
 
 
-Documentation
+## Documentation
 Document	Description
 backup-procedure.md	Backup creation procedure
 restore-procedure.md	Backup restoration procedure
@@ -95,13 +95,13 @@ rollback-procedure.md	Recovery of original installation
 
 
 
-Recovery Workflow
+## Recovery Workflow
 Backup → Restore Test → Validation → Production Ready
 If validation fails:
 Backup → Restore Test → Rollback → Original System Restored
 
 
-Benefits
+## Benefits
 
 - Fast disaster recovery
 - Backup integrity verification
@@ -109,7 +109,12 @@ Benefits
 - Minimal downtime
 - Documentation for future maintenance
 
+## Disclaimer
 
-License
-MIT License.
+This repository documents a backup and recovery strategy that has been tested in the author's environment.
 
+Before applying any restore procedure in production environments, users should validate the process on their own systems and maintain independent backups.
+
+## License
+
+This project is licensed under the MIT License.
