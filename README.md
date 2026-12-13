@@ -1,3 +1,8 @@
+# Environment
+This recovery strategy is designed for Home Assistant running as a Docker container.
+The Home Assistant application itself is isolated inside the container, while configuration, integrations, dashboards, automations and historical data are stored in a persistent host directory mounted into the container.
+This separation makes backup and recovery operations straightforward, as the complete Home Assistant state can be restored by recovering the persistent data directory from a known backup archive.
+
 # Home Assistant Backup & Restore Validation
              Home Assistant
                    │
@@ -18,7 +23,9 @@
            Verified  Rollback
 
 
-Simple and reliable backup, restore and recovery validation process for Home Assistant running in Docker.
+Home Assistant Backup Restore Validation
+A practical guide for restoring and validating Docker-based Home Assistant installations from automatically generated backup archives.
+This project documents a repeatable recovery procedure that allows Home Assistant to be restored to a known working state using archived backups and a controlled validation process.
 
 ## Features
 
@@ -39,9 +46,25 @@ Simple and reliable backup, restore and recovery validation process for Home Ass
 ✅ Tested and validated
 
 
+Home Assistant running in Docker benefits from a clear separation between the application container and its persistent data.
+Over time, the persistent storage accumulates automations, dashboards, integrations, device configurations and other customizations that become increasingly valuable.
+Because all operational data resides outside the container, restoring a backup of the persistent directory allows Home Assistant to be recovered to a previously known working state while keeping the deployment architecture simple and reproducible.
+
+
 Why this project exists
-Many Home Assistant users create backups but never verify that those backups can actually be restored.
-This repository documents a complete recovery workflow:
+Home Assistant installations tend to grow over time.
+What often starts as a small home automation platform gradually evolves into a system that may contain:
+
+- Complex automations
+- Dashboards
+- MQTT integrations
+- ESPHome devices
+- Scripts and helpers
+- Custom configurations
+As the platform grows, recovering a known working state becomes increasingly important.
+This repository documents a simple and reliable strategy for restoring Home Assistant from a specific backup generated and stored automatically through scheduled backup jobs.
+The objective is to provide a documented and repeatable recovery process that allows the system to be restored to a previously known state whenever required.
+
 
 - Backup creation
 - Restore testing
